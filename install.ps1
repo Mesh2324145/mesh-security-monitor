@@ -12,14 +12,14 @@
 # ======================================================================
 
 # 1. Raw link of MeshSecurityMonitor.ps1 (must start with https://)
-$MainUrl  = 'https://raw.githubusercontent.com/YOUR-USER/YOUR-REPO/main/MeshSecurityMonitor.ps1'
+$MainUrl  = 'https://raw.githubusercontent.com/Mesh2324145/mesh-security-monitor/main/MeshSecurityMonitor.ps1'
 
 # 2. SHA-256 of that file exactly as it is downloaded from the link above
 #    (see the steps: Invoke-WebRequest the raw link, then Get-FileHash it)
-$MainHash = 'PASTE-64-CHARACTER-SHA256-HERE'
+$MainHash = 'E6CEFA47B137C6B124C93DDEBF232353F7E47D9FBA0F118B8576F3A4EBE53003'
 
 # 3. Raw link of this install.ps1 itself (used to re-run it as administrator)
-$SelfUrl  = 'https://raw.githubusercontent.com/YOUR-USER/YOUR-REPO/main/install.ps1'
+$SelfUrl  = 'https://raw.githubusercontent.com/Mesh2324145/mesh-security-monitor/main/install.ps1'
 
 # ----------------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
