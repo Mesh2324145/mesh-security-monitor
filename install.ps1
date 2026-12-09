@@ -32,8 +32,28 @@ if (-not $ok) {
 else {
     $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     if (-not $isAdmin) {
-        # Run this same installer again, elevated (you will see the UAC prompt)
-        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ("irm '{0}' | iex" -f $SelfUrl))
+        # Not elevated. Open an EMPTY administrator PowerShell window (you will see the
+        # UAC prompt) and put the install command on the clipboard: paste it there.
+        # No script text or download command is passed on a command line on purpose,
+        # because security products treat that pattern as a malware download trick.
+        $cmd = ("irm '{0}' | iex" -f $SelfUrl)
+        $copied = $false
+        try { Set-Clipboard -Value $cmd; $copied = $true } catch {}
+        Write-Host 'Administrator rights are needed to install into Program Files.' -ForegroundColor Yellow
+        try {
+            Start-Process -FilePath 'powershell.exe' -Verb RunAs -ErrorAction Stop
+            if ($copied) {
+                Write-Host 'An administrator PowerShell window was opened. Paste (Ctrl+V) and press Enter there.' -ForegroundColor Cyan
+            } else {
+                Write-Host 'An administrator PowerShell window was opened. Run this command there:' -ForegroundColor Cyan
+                Write-Host $cmd
+            }
+        }
+        catch {
+            Write-Host 'The administrator window was not opened (UAC was declined or blocked).' -ForegroundColor Red
+            Write-Host 'Open PowerShell with "Run as administrator" yourself and run:'
+            Write-Host $cmd
+        }
     }
     else {
         try {
