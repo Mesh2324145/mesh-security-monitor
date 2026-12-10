@@ -22,6 +22,20 @@ $MainHash = 'E6CEFA47B137C6B124C93DDEBF232353F7E47D9FBA0F118B8576F3A4EBE53003'
 $SelfUrl  = 'https://raw.githubusercontent.com/Mesh2324145/mesh-security-monitor/main/install.ps1'
 
 # ----------------------------------------------------------------------
+# ---- banner ----
+$banner = @'
+   __  __  ______   _____  _    _
+  |  \/  ||  ____| / ____|| |  | |
+  | \  / || |__   | (___  | |__| |
+  | |\/| ||  __|   \___ \ |  __  |
+  | |  | || |____  ____) || |  | |
+  |_|  |_||______||_____/ |_|  |_|
+'@
+Write-Host $banner -ForegroundColor Cyan
+Write-Host '  ==== Mesh Security Monitor ====' -ForegroundColor White
+Write-Host '  ===== Installer =====' -ForegroundColor DarkGray
+Write-Host ''
+
 $ErrorActionPreference = 'Stop'
 $ok = ($MainUrl -match '^https://[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$') -and
       ($SelfUrl -match '^https://[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$') -and
