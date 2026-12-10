@@ -58,11 +58,3 @@ Findings are rated HIGH, MEDIUM or LOW. Every action (stop, block, quarantine, d
 1. Tray icon > **Exit completely**.
 2. In the app, turn off **Settings > Start with Windows** and **Ransomware canary files** (this removes the scheduled task and the decoy files).
 3. Delete `C:\Program Files\MeshSecurityMonitor` and, if you want, `C:\ProgramData\MeshSecurityMonitor`.
-
----
-
-## بالعربي
-
-مراقب أمني خفيف لويندوز بواجهة داكنة. يراقب الملفات الجديدة وأجهزة USB وتشغيل العمليات لحظياً، ويضع ملفات كناري مخفية للتنبيه من الفدية، ويفحص الاستمرارية وحالة Defender. لا يحذف ولا يوقف ولا يحجر أي شيء إلا إذا ضغطت الزر بنفسك. هو مكمّل لـ Defender وليس بديلاً عنه.
-
-للتثبيت، افتح PowerShell والصق الأمر في قسم Install أعلاه. ويتحقق المثبّت من بصمة الملف (SHA-256) قبل أي تشغيل.
